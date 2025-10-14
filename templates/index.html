@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tahsin Exchange - Premium Currency Platform</title>
+    
+    <!-- Favicon and App Icons -->
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='logo.png') }}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ url_for('static', filename='logo.png') }}">
+    
+    <!-- Apple Touch Icons for iPhone Home Screen -->
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ url_for('static', filename='logo.png') }}">
+    <link rel="apple-touch-icon" sizes="167x167" href="{{ url_for('static', filename='logo.png') }}">
+    <link rel="apple-touch-icon" sizes="152x152" href="{{ url_for('static', filename='logo.png') }}">
+    <link rel="apple-touch-icon" sizes="120x120" href="{{ url_for('static', filename='logo.png') }}">
+    <link rel="apple-touch-icon" sizes="114x114" href="{{ url_for('static', filename='logo.png') }}">
+    <link rel="apple-touch-icon" sizes="76x76" href="{{ url_for('static', filename='logo.png') }}">
+    <link rel="apple-touch-icon" sizes="72x72" href="{{ url_for('static', filename='logo.png') }}">
+    <link rel="apple-touch-icon" sizes="60x60" href="{{ url_for('static', filename='logo.png') }}">
+    <link rel="apple-touch-icon" sizes="57x57" href="{{ url_for('static', filename='logo.png') }}">
+    
+    <!-- PWA and Mobile App Icons -->
+    <link rel="apple-touch-icon-precomposed" href="{{ url_for('static', filename='logo.png') }}">
+    <link rel="apple-touch-startup-image" href="{{ url_for('static', filename='logo.png') }}">
+    <link rel="shortcut icon" href="{{ url_for('static', filename='logo.png') }}">
+    
+    <!-- Microsoft Tiles -->
+    <meta name="msapplication-TileImage" content="{{ url_for('static', filename='logo.png') }}">
+    <meta name="msapplication-TileColor" content="#00f5ff">
+    <meta name="msapplication-square70x70logo" content="{{ url_for('static', filename='logo.png') }}">
+    <meta name="msapplication-square150x150logo" content="{{ url_for('static', filename='logo.png') }}">
+    <meta name="msapplication-square310x310logo" content="{{ url_for('static', filename='logo.png') }}">
+    <meta name="msapplication-wide310x150logo" content="{{ url_for('static', filename='logo.png') }}">
+    
+    <!-- Theme Colors -->
+    <meta name="theme-color" content="#00f5ff">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Tahsin Exchange">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="futuristic-nav">
+        <div class="nav-background">
+            <div class="hologram-grid"></div>
+            <div class="energy-particles"></div>
+            <div class="neural-network"></div>
+        </div>
+        
+        <div class="nav-container">
+            <div class="nav-content">
+                <div class="brand-container">
+                    <div class="brand-orb"></div>
+                    <h1 class="brand">
+                        <span class="brand-text">Tahsin</span>
+                        <span class="brand-accent">Exchange</span>
+                    </h1>
+                    <div class="brand-pulse"></div>
+                </div>
+                
+                <div class="nav-subtitle">
+                    <span class="subtitle-text">Tahsin's Premium Currency Platform</span>
+                    <div class="subtitle-line"></div>
+                </div>
+                
+                <div class="nav-stats">
+                    <div class="stat-item">
+                        <span class="stat-number" id="liveTime">00:00</span>
+                        <span class="stat-label">Live</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="currencyCount">40+</span>
+                        <span class="stat-label">Tahsin's Markets</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="nav-decoration">
+                <div class="cyber-line"></div>
+                <div class="data-stream">
+                    <span>01010100</span>
+                    <span>01100001</span>
+                    <span>01101000</span>
+                    <span>01110011</span>
+                    <span>01101001</span>
+                    <span>01101110</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-container">
+        <header class="page-header">
+            <div class="header-content">
+                <h2 class="page-title">Tahsin's Live Exchange Rates</h2>
+                <div class="update-info">
+                    <span class="update-label">Tahsin's Last Update:</span>
+                    <span class="update-time">{{ date }}</span>
+                </div>
+            </div>
+        </header>
+
+        <section class="search-section" id="searchSection">
+            <div class="search-container" id="searchContainer">
+                <div class="search-input-wrapper">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                    <input 
+                        type="text" 
+                        id="currencySearch" 
+                        class="search-input" 
+                        placeholder="Search Tahsin's currencies... (USD, EUR, TRY)"
+                        autocomplete="off"
+                    >
+                    <button class="search-clear" id="searchClear" style="display: none;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+                <div class="search-stats" id="searchStats">
+                    <span id="searchResults">Tahsin's <strong id="totalCount">0</strong> currencies</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="rates-grid" id="ratesGrid">
+            {% for r in rates %}
+            <div class="rate-card" 
+                 data-currency="{{ r.currency }}" 
+                 data-currency-name="{% if r.currency == 'USD' %}Amerikan Doları
+                 {% elif r.currency == 'EUR' %}Euro
+                 {% elif r.currency == 'GBP' %}İngiliz Sterlini
+                 {% elif r.currency == 'JPY' %}Japon Yeni
+                 {% elif r.currency == 'CHF' %}İsviçre Frangı
+                 {% elif r.currency == 'CAD' %}Kanada Doları
+                 {% elif r.currency == 'AUD' %}Avustralya Doları
+                 {% elif r.currency == 'NZD' %}Yeni Zelanda Doları
+                 {% elif r.currency == 'SEK' %}İsveç Kronu
+                 {% elif r.currency == 'NOK' %}Norveç Kronu
+                 {% elif r.currency == 'DKK' %}Danimarka Kronu
+                 {% elif r.currency == 'PLN' %}Polonya Zlotisi
+                 {% elif r.currency == 'CZK' %}Çek Kronu
+                 {% elif r.currency == 'HUF' %}Macar Forinti
+                 {% elif r.currency == 'RUB' %}Rus Rublesi
+                 {% elif r.currency == 'TRY' %}Türk Lirası
+                 {% elif r.currency == 'CNY' %}Çin Yuanı
+                 {% elif r.currency == 'HKD' %}Hong Kong Doları
+                 {% elif r.currency == 'SGD' %}Singapur Doları
+                 {% elif r.currency == 'KRW' %}Güney Kore Wonu
+                 {% elif r.currency == 'INR' %}Hindistan Rupisi
+                 {% elif r.currency == 'BRL' %}Brezilya Reali
+                 {% elif r.currency == 'MXN' %}Meksika Pesosu
+                 {% elif r.currency == 'ZAR' %}Güney Afrika Randı
+                 {% elif r.currency == 'AED' %}BAE Dirhemi
+                 {% elif r.currency == 'SAR' %}Suudi Riyali
+                 {% elif r.currency == 'QAR' %}Katar Riyali
+                 {% elif r.currency == 'KWD' %}Kuveyt Dinarı
+                 {% elif r.currency == 'BHD' %}Bahreyn Dinarı
+                 {% elif r.currency == 'OMR' %}Umman Riyali
+                 {% elif r.currency == 'JOD' %}Ürdün Dinarı
+                 {% elif r.currency == 'LBP' %}Lübnan Lirası
+                 {% elif r.currency == 'EGP' %}Mısır Lirası
+                 {% elif r.currency == 'ILS' %}İsrail Şekeli
+                 {% elif r.currency == 'THB' %}Tayland Bahtı
+                 {% elif r.currency == 'MYR' %}Malezya Ringgiti
+                 {% elif r.currency == 'IDR' %}Endonezya Rupiahı
+                 {% elif r.currency == 'PHP' %}Filipin Pesosu
+                 {% elif r.currency == 'VND' %}Vietnam Dongu
+                 {% elif r.currency == 'PKR' %}Pakistan Rupisi
+                 {% elif r.currency == 'BDT' %}Bangladeş Takası
+                 {% elif r.currency == 'LKR' %}Sri Lanka Rupisi
+                 {% elif r.currency == 'NPR' %}Nepal Rupisi
+                 {% else %}{{ r.currency }} Para Birimi{% endif %}">
+                <div class="card-header">
+                    <div class="currency-code">{{ r.currency }}</div>
+                    <div class="currency-name">
+                        {% if r.currency == 'USD' %}Amerikan Doları
+                        {% elif r.currency == 'EUR' %}Euro
+                        {% elif r.currency == 'GBP' %}İngiliz Sterlini
+                        {% elif r.currency == 'JPY' %}Japon Yeni
+                        {% elif r.currency == 'CHF' %}İsviçre Frangı
+                        {% elif r.currency == 'CAD' %}Kanada Doları
+                        {% elif r.currency == 'AUD' %}Avustralya Doları
+                        {% elif r.currency == 'NZD' %}Yeni Zelanda Doları
+                        {% elif r.currency == 'SEK' %}İsveç Kronu
+                        {% elif r.currency == 'NOK' %}Norveç Kronu
+                        {% elif r.currency == 'DKK' %}Danimarka Kronu
+                        {% elif r.currency == 'PLN' %}Polonya Zlotisi
+                        {% elif r.currency == 'CZK' %}Çek Kronu
+                        {% elif r.currency == 'HUF' %}Macar Forinti
+                        {% elif r.currency == 'RUB' %}Rus Rublesi
+                        {% elif r.currency == 'TRY' %}Türk Lirası
+                        {% elif r.currency == 'CNY' %}Çin Yuanı
+                        {% elif r.currency == 'HKD' %}Hong Kong Doları
+                        {% elif r.currency == 'SGD' %}Singapur Doları
+                        {% elif r.currency == 'KRW' %}Güney Kore Wonu
+                        {% elif r.currency == 'INR' %}Hindistan Rupisi
+                        {% elif r.currency == 'BRL' %}Brezilya Reali
+                        {% elif r.currency == 'MXN' %}Meksika Pesosu
+                        {% elif r.currency == 'ZAR' %}Güney Afrika Randı
+                        {% elif r.currency == 'AED' %}BAE Dirhemi
+                        {% elif r.currency == 'SAR' %}Suudi Riyali
+                        {% elif r.currency == 'QAR' %}Katar Riyali
+                        {% elif r.currency == 'KWD' %}Kuveyt Dinarı
+                        {% elif r.currency == 'BHD' %}Bahreyn Dinarı
+                        {% elif r.currency == 'OMR' %}Umman Riyali
+                        {% elif r.currency == 'JOD' %}Ürdün Dinarı
+                        {% elif r.currency == 'LBP' %}Lübnan Lirası
+                        {% elif r.currency == 'EGP' %}Mısır Lirası
+                        {% elif r.currency == 'ILS' %}İsrail Şekeli
+                        {% elif r.currency == 'THB' %}Tayland Bahtı
+                        {% elif r.currency == 'MYR' %}Malezya Ringgiti
+                        {% elif r.currency == 'IDR' %}Endonezya Rupiahı
+                        {% elif r.currency == 'PHP' %}Filipin Pesosu
+                        {% elif r.currency == 'VND' %}Vietnam Dongu
+                        {% elif r.currency == 'PKR' %}Pakistan Rupisi
+                        {% elif r.currency == 'BDT' %}Bangladeş Takası
+                        {% elif r.currency == 'LKR' %}Sri Lanka Rupisi
+                        {% elif r.currency == 'NPR' %}Nepal Rupisi
+                        {% else %}{{ r.currency }} Para Birimi{% endif %}
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="rate-value">{{ "%.4f"|format(r.rate) }}</div>
+                    <div class="rate-label">1 USD = {{ r.currency }}</div>
+                    {% if r.currency == 'TRY' %}
+                        <div class="tl-conversion">1 {{ r.currency }} = 1.0000 TL</div>
+                    {% else %}
+                        {% set try_rate = r.rate if r.currency == 'USD' else (1 / r.rate) %}
+                        {% if r.currency == 'USD' %}
+                            <div class="tl-conversion">1 TL = {{ "%.4f"|format(1 / r.rate) }} USD</div>
+                        {% else %}
+                            <div class="tl-conversion">1 {{ r.currency }} = {{ "%.4f"|format(try_rate) }} TL</div>
+                        {% endif %}
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </section>
+    </main>
+
+    <footer class="page-footer">
+        <div class="footer-content">
+            <p>&copy; {{ date.year if date != 'Veri yok' else '2024' }} Tahsin Exchange Platform</p>
+            <div class="footer-links">
+                <span>Tahsin's Real-time data</span>
+                <span>•</span>
+                <span>Tahsin's Market rates</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.getElementById('currencySearch');
+            const searchClear = document.getElementById('searchClear');
+            const rateCards = document.querySelectorAll('.rate-card');
+            const totalCount = document.getElementById('totalCount');
+            const searchResults = document.getElementById('searchResults');
+            const searchSection = document.getElementById('searchSection');
+            const searchContainer = document.getElementById('searchContainer');
+            const searchStats = document.getElementById('searchStats');
+
+            // Toplam Tahsin's currency sayısını güncelle
+            totalCount.textContent = rateCards.length;
+
+            // Tahsin's sticky scroll behavior
+            let isSticky = false;
+            const stickyOffset = 100; // Sticky olma threshold'u
+
+            function handleScroll() {
+                const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+                
+                if (scrollTop > stickyOffset && !isSticky) {
+                    // Sticky mode'a geç
+                    searchSection.classList.add('sticky');
+                    searchContainer.classList.add('sticky-compact');
+                    searchStats.style.display = 'none';
+                    document.body.classList.add('sticky-padding');
+                    isSticky = true;
+                } else if (scrollTop <= stickyOffset && isSticky) {
+                    // Normal mode'a dön
+                    searchSection.classList.remove('sticky');
+                    searchContainer.classList.remove('sticky-compact');
+                    searchStats.style.display = 'block';
+                    document.body.classList.remove('sticky-padding');
+                    isSticky = false;
+                }
+            }
+
+            // Scroll event listener
+            window.addEventListener('scroll', handleScroll, { passive: true });
+
+            // Tahsin's live time updates
+            function updateLiveTime() {
+                const now = new Date();
+                const timeString = now.toLocaleTimeString('tr-TR', { 
+                    hour: '2-digit', 
+                    minute: '2-digit',
+                    second: '2-digit'
+                });
+                const liveTimeElement = document.getElementById('liveTime');
+                if (liveTimeElement) {
+                    liveTimeElement.textContent = timeString;
+                }
+            }
+
+            // Update Tahsin's time every second
+            setInterval(updateLiveTime, 1000);
+            updateLiveTime(); // Tahsin's initial load
+
+            // Tahsin's animation control
+            function initializeAnimations() {
+                // Tahsin's rate cards staggered animation
+                const cards = document.querySelectorAll('.rate-card');
+                cards.forEach((card, index) => {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(30px)';
+                    
+                    setTimeout(() => {
+                        card.style.transition = 'all 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, index * 100);
+                });
+            }
+
+            // Start Tahsin's animations when page loads
+            setTimeout(initializeAnimations, 500);
+
+            // Tahsin's search function
+            function performSearch() {
+                const searchTerm = searchInput.value.toLowerCase().trim();
+                let visibleCount = 0;
+
+                rateCards.forEach(card => {
+                    const currency = card.dataset.currency.toLowerCase();
+                    const currencyName = card.dataset.currencyName.toLowerCase();
+                    
+                    if (searchTerm === '' || 
+                        currency.includes(searchTerm) || 
+                        currencyName.includes(searchTerm)) {
+                        card.style.display = 'block';
+                        visibleCount++;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+
+                // Tahsin's search results count update
+                if (searchTerm === '') {
+                    searchResults.innerHTML = `Tahsin's <strong>${rateCards.length}</strong> currencies`;
+                } else {
+                    searchResults.innerHTML = `<strong>${visibleCount}</strong> currencies found in Tahsin's markets`;
+                }
+
+                // Show/hide Tahsin's clear button
+                searchClear.style.display = searchTerm ? 'block' : 'none';
+            }
+
+            // Tahsin's search input event
+            searchInput.addEventListener('input', performSearch);
+
+            // Tahsin's clear button event
+            searchClear.addEventListener('click', function() {
+                searchInput.value = '';
+                performSearch();
+                searchInput.focus();
+            });
+
+            // Keyboard shortcuts
+            searchInput.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    searchInput.value = '';
+                    performSearch();
+                }
+            });
+
+            // Focus efektleri
+            searchInput.addEventListener('focus', function() {
+                this.parentElement.classList.add('focused');
+            });
+
+            searchInput.addEventListener('blur', function() {
+                this.parentElement.classList.remove('focused');
+            });
+        });
+    </script>
+</body>
+</html>
